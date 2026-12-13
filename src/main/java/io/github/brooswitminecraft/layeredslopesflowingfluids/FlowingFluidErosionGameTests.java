@@ -1,6 +1,8 @@
 package io.github.brooswitminecraft.layeredslopesflowingfluids;
 
+import io.github.brooswitminecraft.layeredslopes.Anchor;
 import io.github.brooswitminecraft.layeredslopes.LayeredBlock;
+import io.github.brooswitminecraft.layeredslopes.LayeredGrassBlock;
 import io.github.brooswitminecraft.layeredslopes.LayeredSlopesMod;
 
 import net.minecraft.core.BlockPos;
@@ -110,10 +112,18 @@ public final class FlowingFluidErosionGameTests {
         helper.succeed();
     }
 
+    /**
+     * MINECRAFT-631: an already-layered block must never take part in erosion at all, regardless
+     * of how much flowing fluid touches it or how thin it already is -- block ID, layer count and
+     * anchor must all survive untouched. This is the ceiling-anchor half of that preservation
+     * check; {@link #flowingWaterBesideAFloorLayeredBlockNeverErodesIt} covers floor anchor.
+     */
     @GameTest(template = "flat_platform")
-    public static void flowingWaterOverTheLastLayerErodesItToAir(GameTestHelper helper) {
+    public static void flowingWaterOverAnAlreadyLayeredCeilingBlockNeverErodesIt(GameTestHelper helper) {
         withErosionEnabled(() -> {
-            helper.setBlock(POS, LayeredSlopesMod.LAYERED_STONE.get().defaultBlockState().setValue(LayeredBlock.LAYERS, 1));
+            BlockState before = LayeredSlopesMod.LAYERED_STONE.get().defaultBlockState()
+                    .setValue(LayeredBlock.LAYERS, 1).setValue(LayeredBlock.ANCHOR, Anchor.CEILING);
+            helper.setBlock(POS, before);
             BlockPos contact = POS.above();
             helper.setBlock(contact, flowingWater());
             // An explicit empty neighbour makes this contact cell genuinely advancing (isAdvancing),
@@ -124,8 +134,61 @@ public final class FlowingFluidErosionGameTests {
             helper.assertTrue(amount > 0, "flowing water over the block must report a positive erosion amount");
 
             var result = LayerErosion.erode(helper.getLevel(), helper.absolutePos(POS), GUARANTEED_AMOUNT, helper.getLevel().getRandom());
-            helper.assertTrue(result == LayerErosion.Result.ERODED, "expected ERODED, got " + result);
-            helper.assertTrue(helper.getBlockState(POS).isAir(), "the final layer must erode away to air");
+            helper.assertTrue(result == LayerErosion.Result.SKIPPED,
+                    "an already-layered block must never take part in erosion, got " + result);
+            helper.assertTrue(helper.getBlockState(POS).equals(before),
+                    "block ID, layer count and anchor must all survive untouched, got " + helper.getBlockState(POS));
+        });
+        helper.succeed();
+    }
+
+    /**
+     * MINECRAFT-631 floor-anchor counterpart to {@link
+     * #flowingWaterOverAnAlreadyLayeredCeilingBlockNeverErodesIt}, also at the thinnest possible
+     * layer count (1), the case most exposed to the previous final-layer-to-air bug.
+     */
+    @GameTest(template = "flat_platform")
+    public static void flowingWaterBesideAFloorLayeredBlockNeverErodesIt(GameTestHelper helper) {
+        withErosionEnabled(() -> {
+            BlockState before = LayeredSlopesMod.LAYERED_STONE.get().defaultBlockState()
+                    .setValue(LayeredBlock.LAYERS, 1).setValue(LayeredBlock.ANCHOR, Anchor.FLOOR);
+            helper.setBlock(POS, before);
+            BlockPos contact = POS.relative(Direction.EAST);
+            helper.setBlock(contact, flowingWater());
+            helper.setBlock(contact.relative(Direction.EAST), Blocks.AIR.defaultBlockState());
+
+            double amount = FlowingFluidErosion.strongestFlowAround(helper.getLevel(), helper.absolutePos(POS));
+            helper.assertTrue(amount > 0, "flowing water beside the block must report a positive erosion amount");
+
+            var result = LayerErosion.erode(helper.getLevel(), helper.absolutePos(POS), GUARANTEED_AMOUNT, helper.getLevel().getRandom());
+            helper.assertTrue(result == LayerErosion.Result.SKIPPED,
+                    "an already-layered block must never take part in erosion, got " + result);
+            helper.assertTrue(helper.getBlockState(POS).equals(before),
+                    "block ID, layer count and anchor must all survive untouched, got " + helper.getBlockState(POS));
+        });
+        helper.succeed();
+    }
+
+    /**
+     * MINECRAFT-631: a layered grass block's migrated {@code snowy} flag must also survive
+     * erosion being skipped -- not just the properties common to every layered block.
+     */
+    @GameTest(template = "flat_platform")
+    public static void flowingWaterOverAnAlreadyLayeredGrassBlockNeverTouchesItsSnowyFlag(GameTestHelper helper) {
+        withErosionEnabled(() -> {
+            BlockState before = LayeredSlopesMod.LAYERED_GRASS.get().defaultBlockState()
+                    .setValue(LayeredBlock.LAYERS, 1).setValue(LayeredBlock.ANCHOR, Anchor.FLOOR)
+                    .setValue(LayeredGrassBlock.SNOWY, Boolean.TRUE);
+            helper.setBlock(POS, before);
+            BlockPos contact = POS.relative(Direction.EAST);
+            helper.setBlock(contact, flowingWater());
+            helper.setBlock(contact.relative(Direction.EAST), Blocks.AIR.defaultBlockState());
+
+            var result = LayerErosion.erode(helper.getLevel(), helper.absolutePos(POS), GUARANTEED_AMOUNT, helper.getLevel().getRandom());
+            helper.assertTrue(result == LayerErosion.Result.SKIPPED,
+                    "an already-layered block must never take part in erosion, got " + result);
+            helper.assertTrue(helper.getBlockState(POS).equals(before),
+                    "the migrated snowy flag must survive untouched, got " + helper.getBlockState(POS));
         });
         helper.succeed();
     }
