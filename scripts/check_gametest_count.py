@@ -22,7 +22,12 @@ class RuntimeEvidenceError(ValueError):
     """The GameTest log cannot prove a complete, non-trivial run."""
 
 
-# flowingWaterBesideAFullBlock.../flowingWaterOverTheLastLayer.../stationarySourceWater.../
+# flowingWaterBesideAFullBlock.../flowingWaterOverAnAlreadyLayeredCeilingBlockNeverErodesIt.../
+# flowingWaterBesideAFloorLayeredBlockNeverErodesIt.../
+# flowingWaterOverAnAlreadyLayeredGrassBlockNeverTouchesItsSnowyFlag... (MINECRAFT-631: an
+# already-layered block never takes part in erosion at all; replaces the old
+# flowingWaterOverTheLastLayer... case, which asserted the opposite, now-wrong behavior)/
+# stationarySourceWater.../
 # stationarySettledPartialWater.../anAdvancingPartialWater.../aFullNonSourceFallingColumn.../
 # aManualSourceCellChangeNeverErodesRegardlessOfFlowingFluids.../
 # anUnrelatedNeighborNotificationDoesNotMarkAnotherPositionAsRecentlyChanged.../
@@ -51,7 +56,7 @@ class RuntimeEvidenceError(ValueError):
 # applyNeverTouchesTheGlobalConfigFileAndADistinctWorldRetainsGlobalDefaults.../
 # applyNeverMutatesLiveValuesWhenPersistenceFails... (MINECRAFT-514: unloaded-neighbor sampling
 # and per-world legacy migration hardening, also in FlowingFluidErosionGameTests)
-EXPECTED_REQUIRED_TEST_COUNT = 32
+EXPECTED_REQUIRED_TEST_COUNT = 34
 
 
 def verify_runtime_log(log_text):
