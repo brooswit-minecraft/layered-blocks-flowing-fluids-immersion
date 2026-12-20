@@ -1,4 +1,6 @@
-# layered-slopes-flowing-fluids
+# Layered Blocks Flowing Fluids Immersion
+
+(formerly Layered Slopes Flowing Fluids; repo formerly `layered-slopes-flowing-fluids`)
 
 Flowing fluid passing over or beside a layered/layerable block has a chance to erode it by a layer.
 
