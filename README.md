@@ -22,7 +22,7 @@ erosion stays Dynamic Terrain's), are no-ops. A fake-player
 `BlockEvent.BreakEvent` is posted before any change so claim/protection
 mods that listen on it can veto it.
 
-Required dependency: [Layered Blocks](https://github.com/brooswit-minecraft/layered-slopes)
+Required dependency: [Layered Blocks](https://github.com/brooswit-minecraft/layered-blocks)
 only (pinned by version + sha512 in `gradle.properties`), the same pattern
 Dynamic Terrain itself uses for that dependency. No Dynamic Terrain runtime
 or build dependency. This mod owns its own vanilla-block-to-layered-block
