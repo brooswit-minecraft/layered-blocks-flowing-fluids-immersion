@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Entry point for Layered Slopes Flowing Fluids (MINECRAFT-513): flowing fluid passing over or
  * beside a layered or layerable block has a chance to erode it by one layer. Extracted from
- * Dynamic Terrain's water erosion; required dependency on Layered Slopes only, no Dynamic
+ * Dynamic Terrain's water erosion; required dependency on Layered Blocks only, no Dynamic
  * Terrain runtime dependency. This mod owns its own base-block-to-layered-block mapping (see
  * {@link LayeredMaterials}) independently of Dynamic Terrain or the sibling Layered Slope
  * Grading extraction, per the coordination direction on MINECRAFT-513/511/512: sibling
@@ -42,7 +42,7 @@ public class LayeredSlopesFlowingFluidsMod {
 
     /**
      * Vanilla-block-to-layered-block mapping, mirroring Dynamic Terrain's own registration
-     * (same ~40 base blocks it maps to Layered Slopes' registered variants), kept standalone in
+     * (same ~40 base blocks it maps to Layered Blocks' registered variants), kept standalone in
      * this mod so fluid erosion works whether or not Dynamic Terrain or Layered Slope Grading
      * are installed.
      */

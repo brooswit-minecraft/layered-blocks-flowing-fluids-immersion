@@ -24,7 +24,7 @@ description='''Flowing fluid passing over or beside a layered/layerable block ha
     ordering="NONE"
     side="BOTH"
 
-# Layered Slopes provides the layered block family this mod's erosion code operates on
+# Layered Blocks provides the layered block family this mod's erosion code operates on
 # (MINECRAFT-513 extraction); required so a missing install fails loudly at startup instead
 # of silently losing layered-block behavior.
 [[dependencies.${mod_id}]]

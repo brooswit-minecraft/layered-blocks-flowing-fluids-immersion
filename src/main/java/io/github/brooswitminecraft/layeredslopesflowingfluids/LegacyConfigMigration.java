@@ -8,8 +8,9 @@ import java.util.regex.Pattern;
 
 /**
  * Reads Dynamic Terrain's pre-split {@code erosionEnabled}/{@code waterSamplesPerSecond} choices
- * directly out of its own server config file on disk, the same approach Smooth Slopes uses for
- * its own extracted {@code worldgenSmoothing} key (MINECRAFT-500). Dynamic Terrain's water
+ * directly out of its own server config file on disk, the same approach Layered Block Generation
+ * (formerly Smooth Slopes) uses for its own extracted {@code worldgenSmoothing} key
+ * (MINECRAFT-500). Dynamic Terrain's water
  * erosion moved to this mod (MINECRAFT-513); a server upgrading from before that split may still
  * have {@code config/dynamicterrain-server.toml} on disk with these explicitly set -- that file
  * is never rewritten or deleted by this migration, only read.
