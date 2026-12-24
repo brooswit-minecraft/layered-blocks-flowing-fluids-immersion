@@ -1,6 +1,9 @@
 package io.github.brooswitminecraft.layeredslopesflowingfluids;
 
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.core.BlockPos;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -116,8 +119,27 @@ public final class FlowingFluidsCompat {
         Bridge.withWaterIgnoredForTesting(body);
     }
 
+    // Test-only entry points to the exact pinned engine, isolated from standalone classloading.
+    static boolean setFluidAmountForTesting(LevelAccessor level, BlockPos pos, Fluid fluid, int amount) {
+        if (!isLoaded()) throw new IllegalStateException("Flowing Fluids is not loaded");
+        return Bridge.setFluidAmount(level, pos, fluid, amount);
+    }
+
+    static boolean removeFluidForTesting(LevelAccessor level, BlockPos pos, Fluid fluid) {
+        if (!isLoaded()) throw new IllegalStateException("Flowing Fluids is not loaded");
+        return Bridge.removeFluid(level, pos, fluid);
+    }
+
     /** Holds the Flowing Fluids references so they load only after {@link #isLoaded()}. */
     private static final class Bridge {
+        static boolean setFluidAmount(LevelAccessor level, BlockPos pos, Fluid fluid, int amount) {
+            return traben.flowing_fluids.FFFluidUtils.setFluidStateAtPosToNewAmount(level, pos, fluid, amount);
+        }
+
+        static boolean removeFluid(LevelAccessor level, BlockPos pos, Fluid fluid) {
+            return traben.flowing_fluids.FFFluidUtils.removeAllFluidAtPos(level, pos, fluid);
+        }
+
         static boolean isGoverning(FluidState fluid) {
             var config = traben.flowing_fluids.FlowingFluids.config;
             return config.enableMod && config.isFluidAllowed(fluid.getType());
