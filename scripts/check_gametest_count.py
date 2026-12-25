@@ -56,7 +56,7 @@ class RuntimeEvidenceError(ValueError):
 # applyNeverTouchesTheGlobalConfigFileAndADistinctWorldRetainsGlobalDefaults.../
 # applyNeverMutatesLiveValuesWhenPersistenceFails... (MINECRAFT-514: unloaded-neighbor sampling
 # and per-world legacy migration hardening, also in FlowingFluidErosionGameTests)
-EXPECTED_REQUIRED_TEST_COUNT = 38  # +1 actual Flowing Fluids setter/removal regression, +3 wall layers
+EXPECTED_REQUIRED_TEST_COUNT = 41  # +1 actual Flowing Fluids setter/removal regression, +6 wall layers
 
 
 def verify_runtime_log(log_text):
