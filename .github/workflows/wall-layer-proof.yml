@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  LAYERED_BLOCKS: 1d4fbc0380cd76387782a712501ba95df111d315
+  LAYERED_BLOCKS: 5a710ca401fc91e990c94f37cccd47b495a5dd82
 
 jobs:
   proof:
