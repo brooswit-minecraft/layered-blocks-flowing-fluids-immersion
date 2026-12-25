@@ -5,4 +5,4 @@ bump: minor
   already cannot for layers on floors and ceilings.
 
 ### Changed
-- Needs the first Layered Blocks release that has layers on walls.
+- Needs Layered Blocks 0.13.0 or newer, the first release with layers on walls.
