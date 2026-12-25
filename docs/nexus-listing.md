@@ -28,7 +28,7 @@ The version, file and SHA-256 were the newest on December 23, 2026. For a later 
 
 | Mod | Mod ID | Oldest version | Add it as |
 | --- | --- | --- | --- |
-| Layered Blocks | `layeredslopes` | 0.2.0 | Nexus requirement: https://www.nexusmods.com/minecraft/mods/1624 |
+| Layered Blocks | `layeredslopes` | 0.13.0 | Nexus requirement: https://www.nexusmods.com/minecraft/mods/1624 |
 
 Layered Blocks 0.8.0 is on Nexus as mod 1624. Don't upload another mod's jar to this page.
 
@@ -37,7 +37,7 @@ Flowing Fluids is optional, so don't add it as a requirement.
 ## Summary
 
 ```text
-Flowing water slowly wears the ground away, one thin layer at a time. Off until you turn it on. Needs Layered Blocks 0.2.0 or newer; works with Flowing Fluids too.
+Flowing water slowly wears the ground away, one thin layer at a time. Off until you turn it on. Needs Layered Blocks 0.13.0 or newer; works with Flowing Fluids too.
 ```
 
 ## Description
@@ -52,7 +52,7 @@ Water that is really moving wears down the blocks under and beside it, one layer
 [b]Requirements[/b]
 [list]
 [*]Minecraft 1.21.1 with NeoForge 21.1.250 or newer
-[*][url=https://www.nexusmods.com/minecraft/mods/1624]Layered Blocks[/url] 0.2.0 or newer
+[*][url=https://www.nexusmods.com/minecraft/mods/1624]Layered Blocks[/url] 0.13.0 or newer
 [/list]
 Install both on the server and on every client.
 
