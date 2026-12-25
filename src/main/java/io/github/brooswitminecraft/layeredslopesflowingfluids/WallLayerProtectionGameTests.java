@@ -176,7 +176,7 @@ public final class WallLayerProtectionGameTests {
         }
 
         private void staysFor(GameTestSequence sequence, int ticks) {
-            sequence.thenExecuteFor(ticks, this::nothingWashedAwayOrDoubled)
+            sequence.thenExecuteFor(ticks, this::nothingWashedAwayLostOrDoubled)
                     .thenExecute(this::fluidIsInFront)
                     .thenSucceed();
         }
@@ -203,13 +203,15 @@ public final class WallLayerProtectionGameTests {
             }
         }
 
-        private void nothingWashedAwayOrDoubled() {
+        private void nothingWashedAwayLostOrDoubled() {
             for (Direction out : Direction.Plane.HORIZONTAL) {
                 helper.assertTrue(helper.getBlockState(cell(out)) == layers(out),
                         fluid + " changed the layers on the " + out + " side into " + helper.getBlockState(cell(out)));
                 int amount = at(front(out)).getAmount() + at(source(out)).getAmount();
-                helper.assertTrue(amount <= 8 || !FlowingFluidsCompat.isGoverning(fluid.getSource(false)),
-                        "one source became " + amount + " of 8 on the " + out + " side");
+                // Flowing Fluids moves a finite amount and the channel is closed, so all of it is still there.
+                // The game's own fluids spread without being used up, so an amount says nothing about them.
+                helper.assertTrue(amount == 8 || !FlowingFluidsCompat.isLoaded(),
+                        "one source of 8 became " + amount + " on the " + out + " side");
             }
             int found = 0;
             BlockPos.MutableBlockPos any = new BlockPos.MutableBlockPos();
