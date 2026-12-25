@@ -222,8 +222,11 @@ public final class WallLayerProtectionGameTests {
                 }
             }
             helper.assertTrue(found == 4, "there are layers in " + found + " cells instead of four");
-            AABB room = new AABB(helper.absolutePos(MIDDLE)).inflate(5);
-            helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, room).isEmpty(), "the layers dropped as items");
+            // This test's own room: the next one's items are none of its business.
+            AABB room = new AABB(helper.absolutePos(MIDDLE)).inflate(4, 1, 4);
+            for (ItemEntity dropped : helper.getLevel().getEntitiesOfClass(ItemEntity.class, room)) {
+                helper.fail(dropped.getItem() + " dropped at " + helper.relativePos(dropped.blockPosition()));
+            }
         }
 
         private FluidState at(BlockPos cell) {
