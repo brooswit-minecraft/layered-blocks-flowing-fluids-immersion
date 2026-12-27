@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -19,9 +18,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>Unlike Dynamic Terrain's generic {@code Erosion} (which moves material downhill and only
  * degrades in place when it cannot move), this mod's explicit ticket scope (MINECRAFT-513) is
  * narrower: flowing fluid "has a chance to lower that block by removing a layer", full stop --
- * no redistribution to a neighbour. A full block's first hit converts it into a 15-layer layered
- * block (first conversion); a layered block at the minimum layer that loses its last layer
- * becomes air (final-layer behaviour). Erosion always disturbs grass-group material into dirt,
+ * no redistribution to a neighbour. Only a full block's first hit takes part, converting it into
+ * a 15-layer layered block (first conversion); an already-layered Layered Slopes block never
+ * takes part at all (MINECRAFT-631) -- its block ID, layer count and anchor survive flowing
+ * fluid untouched. Erosion of a full block always disturbs grass-group material into dirt,
  * matching Dynamic Terrain's established disturb semantic for erosion (as opposed to manual
  * grading, which does not disturb).
  *
@@ -68,31 +68,18 @@ public final class LayerErosion {
         return Result.ERODED;
     }
 
-    /** Layered block, or a full block with a registered layered variant. */
+    /**
+     * A full block with a registered layered variant -- first conversion only. An already-layered
+     * block never takes part: existing Layered Slopes layers (block ID, layer count, anchor,
+     * migrated snow state) must survive flowing fluid untouched (MINECRAFT-631).
+     */
     public static boolean takesPart(BlockState state) {
-        return state.getBlock() instanceof LayeredBlock || LayeredMaterials.layeredFor(state.getBlock()) != null;
+        return !(state.getBlock() instanceof LayeredBlock) && LayeredMaterials.layeredFor(state.getBlock()) != null;
     }
 
     private static void applyErosion(Level level, BlockPos pos, BlockState state) {
-        LayeredBlock layered;
-        int layers;
-        Anchor anchor;
-        if (state.getBlock() instanceof LayeredBlock lb) {
-            layered = lb;
-            layers = state.getValue(LayeredBlock.LAYERS);
-            anchor = state.getValue(LayeredBlock.ANCHOR);
-        } else {
-            layered = LayeredMaterials.layeredFor(state.getBlock());
-            layers = LayerMath.MAX_LAYERS;
-            anchor = Anchor.FLOOR;
-        }
-        int remaining = layers - 1;
-        if (remaining < LayerMath.MIN_LAYERS) {
-            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-            return;
-        }
-        LayeredBlock settled = LayeredMaterials.disturbed(layered);
-        BlockState next = settled.defaultBlockState().setValue(LayeredBlock.LAYERS, remaining).setValue(LayeredBlock.ANCHOR, anchor);
+        LayeredBlock settled = LayeredMaterials.disturbed(LayeredMaterials.layeredFor(state.getBlock()));
+        BlockState next = settled.defaultBlockState().setValue(LayeredBlock.LAYERS, LayerMath.MAX_LAYERS - 1).setValue(LayeredBlock.ANCHOR, Anchor.FLOOR);
         if (settled instanceof LayeredGrassBlock grass) {
             next = grass.withSnowy(level, pos, next);
         }

@@ -33,8 +33,9 @@ jobs:
       # Gradle reports BUILD SUCCESSFUL even when the GameTest server fails to start or ran zero
       # tests, so a green exit code alone proves nothing (same guard pattern as layered-slopes'
       # MINECRAFT-499 CI). check_gametest_count.py fails closed unless every named test below
-      # actually ran and passed: the over/beside/first-conversion/final-layer/dedup/chance-scale/
-      # resisted/protected/grass-disturbance/FF-compatibility acceptance evidence for MINECRAFT-513.
+      # actually ran and passed: the over/beside/first-conversion/already-layered-preservation/
+      # dedup/chance-scale/resisted/protected/grass-disturbance/FF-compatibility acceptance
+      # evidence for MINECRAFT-513 and MINECRAFT-631.
       # This job is the standalone (vanilla-only, Flowing Fluids NOT on the classpath) run.
       - name: Run GameTests
         run: |
