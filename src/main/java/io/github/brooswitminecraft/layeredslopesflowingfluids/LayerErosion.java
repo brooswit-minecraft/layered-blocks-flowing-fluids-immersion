@@ -4,6 +4,7 @@ import io.github.brooswitminecraft.layeredslopes.Anchor;
 import io.github.brooswitminecraft.layeredslopes.LayerMath;
 import io.github.brooswitminecraft.layeredslopes.LayeredBlock;
 import io.github.brooswitminecraft.layeredslopes.LayeredGrassBlock;
+import io.github.brooswitminecraft.layeredslopes.LayeredSideBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -74,7 +75,12 @@ public final class LayerErosion {
      * migrated snow state) must survive flowing fluid untouched (MINECRAFT-631).
      */
     public static boolean takesPart(BlockState state) {
-        return !(state.getBlock() instanceof LayeredBlock) && LayeredMaterials.layeredFor(state.getBlock()) != null;
+        return !isLayers(state) && LayeredMaterials.layeredFor(state.getBlock()) != null;
+    }
+
+    /** Layers of any mod's material, on a floor, a ceiling or a wall. No fluid may change these. */
+    public static boolean isLayers(BlockState state) {
+        return state.getBlock() instanceof LayeredBlock || state.getBlock() instanceof LayeredSideBlock;
     }
 
     private static void applyErosion(Level level, BlockPos pos, BlockState state) {

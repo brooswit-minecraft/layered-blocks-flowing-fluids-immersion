@@ -9,7 +9,7 @@ The accounts, environment and switch are described in [publishing-setup.md](publ
 ## Layered Blocks comes first
 
 Layered Blocks Flowing Fluids Immersion requires it, so nothing can be sent until Layered Blocks has its own approved CurseForge
-project with a file of version 0.2.0 or newer.
+project with a file of version 0.13.0 or newer.
 
 ## What each run does
 
@@ -36,7 +36,7 @@ What CurseForge is told:
 - **Game versions:** 1.21.1, NeoForge, Client and Server. The run first checks that CurseForge knows each name.
 - **Release type:** a full GitHub release is `release`. A GitHub prerelease is `alpha` when its version
   says alpha, otherwise `beta`.
-- **Relations:** taken from the jar's required, optional and incompatible mods. Today that is one, Layered Blocks 0.2.0 or newer.
+- **Relations:** taken from the jar's required, optional and incompatible mods. Today that is one, Layered Blocks 0.13.0 or newer.
   Until its project is in `distribution.properties`, a check run says so and publishing can't be
   enabled. The API has no field for a relation's lowest version, so the listing's text has to give it.
   Flowing Fluids is optional and isn't named in the jar, so it gets no relation. The listing's text can link

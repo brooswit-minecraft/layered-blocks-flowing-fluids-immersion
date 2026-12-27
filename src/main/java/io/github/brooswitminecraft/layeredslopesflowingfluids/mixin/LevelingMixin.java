@@ -1,7 +1,7 @@
 package io.github.brooswitminecraft.layeredslopesflowingfluids.mixin;
 
 import io.github.brooswitminecraft.layeredslopesflowingfluids.FlowingFluidsCompat;
-import io.github.brooswitminecraft.layeredslopes.LayeredBlock;
+import io.github.brooswitminecraft.layeredslopesflowingfluids.LayerErosion;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -56,7 +56,7 @@ abstract class LevelingMixin {
         // The pinned engine bypasses BlockState.canBeReplaced for non-container
         // targets in this setter, and amount zero delegates to removal. Never
         // let stale transfer decisions overwrite real layered material.
-        if (levelAccessor.getBlockState(pos).getBlock() instanceof LayeredBlock) {
+        if (LayerErosion.isLayers(levelAccessor.getBlockState(pos))) {
             return false;
         }
         FlowingFluidsCompat.levelingDepth++;
@@ -72,7 +72,7 @@ abstract class LevelingMixin {
             Operation<Boolean> original) {
         // Direct callers can bypass the amount setter. The engine otherwise
         // unconditionally writes air even when this target is not a fluid.
-        if (levelAccessor.getBlockState(pos).getBlock() instanceof LayeredBlock) {
+        if (LayerErosion.isLayers(levelAccessor.getBlockState(pos))) {
             return false;
         }
         return original.call(levelAccessor, pos, fluid);

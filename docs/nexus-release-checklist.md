@@ -11,7 +11,7 @@ AI rules apply in full from January 2, 2027.
 ## Before the first page
 
 - [ ] The release exists on GitHub and is the one to list.
-- [x] Layered Blocks 0.2.0 or newer is on Nexus, as this mod needs: [mod 1624](https://www.nexusmods.com/minecraft/mods/1624) has 0.8.0.
+- [ ] Layered Blocks 0.13.0 or newer is on Nexus, as this mod needs: [mod 1624](https://www.nexusmods.com/minecraft/mods/1624) had 0.8.0 when last read.
 - [ ] The account's owner has read Nexus's terms and [file submission guidelines][rules].
 - [ ] Every claim in the description is true of this version. Nexus prohibits misleading descriptions.
 
@@ -32,7 +32,7 @@ the points below.
 
 - [ ] Game: Minecraft. Name: Layered Blocks Flowing Fluids Immersion. Version: the same as on GitHub.
 - [ ] Near the top, say "Minecraft 1.21.1, NeoForge 21.1.250 or newer", and to install it on the server and every client.
-- [ ] Required mods: Layered Blocks 0.2.0 or newer, as a Nexus requirement: mod 1624. Don't upload its
+- [ ] Required mods: Layered Blocks 0.13.0 or newer, as a Nexus requirement: mod 1624. Don't upload its
       jar here.
 - [ ] Say that erosion is off until `erosionEnabled` is set to `true` in the server config, and that it then
       changes terrain and builds next to flowing water. Advise a backup first.
