@@ -193,6 +193,45 @@ public final class FlowingFluidErosionGameTests {
         helper.succeed();
     }
 
+    /** Actual installed Flowing Fluids low-level transfer/removal paths, not erosion math. */
+    @GameTest(template = "flat_platform")
+    public static void realFlowingFluidsCannotReplaceOrClearLayeredBlocks(GameTestHelper helper) {
+        if (!FlowingFluidsCompat.isLoaded()) {
+            helper.succeed();
+            return;
+        }
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(POS);
+        for (Anchor anchor : Anchor.values()) {
+            for (int layers : new int[] {1, 7, 16}) {
+                BlockState before = LayeredSlopesMod.LAYERED_STONE.get().defaultBlockState()
+                        .setValue(LayeredBlock.LAYERS, layers).setValue(LayeredBlock.ANCHOR, anchor);
+                for (int amount : new int[] {1, 4, 8, 0}) {
+                    helper.setBlock(POS, before);
+                    helper.assertTrue(!FlowingFluidsCompat.setFluidAmountForTesting(level, pos, Fluids.WATER, amount),
+                            "real Flowing Fluids setter must refuse " + anchor + " layer " + layers + " amount " + amount);
+                    helper.assertTrue(helper.getBlockState(POS).equals(before),
+                            "real Flowing Fluids setter must preserve every layered state");
+                    helper.assertTrue(FlowingFluidsCompat.levelingDepth == 0,
+                            "refused writes must not leave movement tracking active");
+                }
+                helper.setBlock(POS, before);
+                helper.assertTrue(!FlowingFluidsCompat.removeFluidForTesting(level, pos, Fluids.WATER),
+                        "direct fluid removal must not clear a non-fluid layered block");
+                helper.assertTrue(helper.getBlockState(POS).equals(before), "direct removal must preserve layered state");
+            }
+        }
+        // Positive control: ordinary fluid creation and removal must still work.
+        helper.setBlock(POS, Blocks.AIR);
+        helper.assertTrue(FlowingFluidsCompat.setFluidAmountForTesting(level, pos, Fluids.WATER, 8),
+                "ordinary water creation must remain enabled");
+        helper.assertTrue(level.getFluidState(pos).isSource(), "water source must actually exist");
+        helper.assertTrue(FlowingFluidsCompat.removeFluidForTesting(level, pos, Fluids.WATER),
+                "ordinary water removal must remain enabled");
+        helper.assertTrue(helper.getBlockState(POS).isAir(), "ordinary source must actually clear");
+        helper.succeed();
+    }
+
     @GameTest(template = "flat_platform")
     public static void stationarySourceWaterReportsNoErosionAmount(GameTestHelper helper) {
         helper.setBlock(POS, Blocks.STONE.defaultBlockState());
