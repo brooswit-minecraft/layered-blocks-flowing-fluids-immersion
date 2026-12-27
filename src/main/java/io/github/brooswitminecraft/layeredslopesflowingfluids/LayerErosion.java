@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * degrades in place when it cannot move), this mod's explicit ticket scope (MINECRAFT-513) is
  * narrower: flowing fluid "has a chance to lower that block by removing a layer", full stop --
  * no redistribution to a neighbour. Only a full block's first hit takes part, converting it into
- * a 15-layer layered block (first conversion); an already-layered Layered Slopes block never
+ * a 15-layer layered block (first conversion); an already-layered Layered Blocks block never
  * takes part at all (MINECRAFT-631) -- its block ID, layer count and anchor survive flowing
  * fluid untouched. Erosion of a full block always disturbs grass-group material into dirt,
  * matching Dynamic Terrain's established disturb semantic for erosion (as opposed to manual
@@ -70,7 +70,7 @@ public final class LayerErosion {
 
     /**
      * A full block with a registered layered variant -- first conversion only. An already-layered
-     * block never takes part: existing Layered Slopes layers (block ID, layer count, anchor,
+     * block never takes part: existing Layered Blocks layers (block ID, layer count, anchor,
      * migrated snow state) must survive flowing fluid untouched (MINECRAFT-631).
      */
     public static boolean takesPart(BlockState state) {

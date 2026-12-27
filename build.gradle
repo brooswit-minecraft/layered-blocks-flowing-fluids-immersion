@@ -54,12 +54,12 @@ tasks.register("downloadLayeredSlopes") {
     doLast {
         if (pinnedLayeredSlopesVersion == "UNRELEASED") {
             throw new GradleException("layeredslopes_version/layeredslopes_sha512 in gradle.properties are still " +
-                    "a placeholder -- fill them in with the real brooswit-minecraft/layered-slopes release before " +
+                    "a placeholder -- fill them in with the real brooswit-minecraft/layered-blocks release before " +
                     "building, or pass -PlayeredslopesLocalJar=<path> for paired-PR integration validation only.")
         }
         def target = layeredSlopesJar.get().asFile
         target.parentFile.mkdirs()
-        def url = "https://github.com/brooswit-minecraft/layered-slopes/releases/download/v${pinnedLayeredSlopesVersion}/layeredslopes-${pinnedLayeredSlopesVersion}.jar"
+        def url = "https://github.com/brooswit-minecraft/layered-blocks/releases/download/v${pinnedLayeredSlopesVersion}/layeredslopes-${pinnedLayeredSlopesVersion}.jar"
         new URL(url).withInputStream { input -> target.withOutputStream { it << input } }
         def digest = java.security.MessageDigest.getInstance("SHA-512")
         def actual = digest.digest(target.bytes).encodeHex().toString()

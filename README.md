@@ -1,4 +1,6 @@
-# layered-slopes-flowing-fluids
+# Layered Blocks Flowing Fluids Immersion
+
+(formerly Layered Slopes Flowing Fluids; repo formerly `layered-slopes-flowing-fluids`)
 
 Flowing fluid passing over or beside a layered/layerable block has a chance to erode it by a layer.
 
@@ -6,8 +8,8 @@ NeoForge 1.21.1, Java 21. Mod ID: `layeredslopesflowingfluids`. MIT licensed.
 
 Extracted from Dynamic Terrain's water erosion (MINECRAFT-513). Each second, a
 bounded number of random positions around each player are sampled; an
-eligible block (a Layered Slopes layered block, or a full vanilla block with
-a registered layered variant) with *actively advancing* fluid in the
+eligible block (a layered block from Layered Blocks, formerly Layered Slopes,
+or a full vanilla block with a registered layered variant) with *actively advancing* fluid in the
 `minecraft:water` tag over it or beside it has a chance to lose one layer,
 scaled by hardness/blast-resistance and how full the flowing cell is. "Actively
 advancing" means more than just non-source: a flowing-type cell that has
@@ -22,7 +24,7 @@ erosion stays Dynamic Terrain's), are no-ops. A fake-player
 `BlockEvent.BreakEvent` is posted before any change so claim/protection
 mods that listen on it can veto it.
 
-Required dependency: [Layered Slopes](https://github.com/brooswit-minecraft/layered-slopes)
+Required dependency: [Layered Blocks](https://github.com/brooswit-minecraft/layered-blocks)
 only (pinned by version + sha512 in `gradle.properties`), the same pattern
 Dynamic Terrain itself uses for that dependency. No Dynamic Terrain runtime
 or build dependency. This mod owns its own vanilla-block-to-layered-block

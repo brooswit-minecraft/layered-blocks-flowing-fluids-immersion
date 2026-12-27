@@ -9,7 +9,7 @@ import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Pairs each vanilla full block with its Layered Slopes layered variant, so fluid erosion can
+ * Pairs each vanilla full block with its Layered Blocks layered variant, so fluid erosion can
  * convert a full block into a 15-layer layered block on first contact. Mirrors Dynamic
  * Terrain's own {@code LayeredMaterials} base-to-layered pairing (duplicated per-mod per this
  * extraction's ticket, MINECRAFT-513, not shared via a common library yet).
